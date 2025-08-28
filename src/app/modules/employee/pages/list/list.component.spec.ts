@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { KabupatenAddComponent } from './kabupaten-add.component';
+import { ListComponent } from './list.component';
 
-describe('KabupatenAddComponent', () => {
-  let component: KabupatenAddComponent;
-  let fixture: ComponentFixture<KabupatenAddComponent>;
+describe('ListComponent', () => {
+  let component: ListComponent;
+  let fixture: ComponentFixture<ListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [KabupatenAddComponent]
+      declarations: [ListComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(KabupatenAddComponent);
+    fixture = TestBed.createComponent(ListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

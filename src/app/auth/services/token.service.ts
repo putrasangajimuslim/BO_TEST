@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { IObjectKeys } from '../../shared/models/object-keys.model';
+import { LoginResp } from '../models/login-resp.model';
 
 const SESSION_STORAGE_KEY = {
   accessToken:  'accessToken',
@@ -29,7 +30,7 @@ export class TokenService {
     return userData ? JSON.parse(userData) : userData;
   }
 
-  setUserData(userData: IObjectKeys) {
+  setUserData(userData: LoginResp) {
     sessionStorage.setItem(
       SESSION_STORAGE_KEY.userData,
       JSON.stringify(userData),

@@ -19,8 +19,6 @@ import { ButtonModule } from 'primeng/button';
     BrowserModule,
     AppRoutingModule,
     LayoutsModule,
-    HttpClientModule,
-    ButtonModule
   ],
   providers: [MessageService],
   bootstrap: [AppComponent]

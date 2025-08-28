@@ -4,6 +4,8 @@ import { AuthService } from '../../services/auth.service';
 import { LoginReq } from '../../models/login-req.model';
 import { LoginResp } from '../../models/login-resp.model';
 import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
+import { Utils } from '../../../modules/utils/utils';
 
 @Component({
   selector: 'app-login',
@@ -17,12 +19,14 @@ export class LoginComponent {
 
   formGroup: FormGroup = this.initFormGroup();
 
-  dataSource?: LoginResp;
+  dataSource!: LoginResp;
 
   role?: string;
 
   constructor(
     private authService: AuthService,
+    private utils: Utils,
+    private serviceToast: MessageService,
     private router: Router
   ) {  
   }
@@ -34,28 +38,40 @@ export class LoginComponent {
       });
   }
 
-
   login() {
     this.loading = true;
-  
     if (this.formGroup.valid) {
       const formData = this.formGroup.value;
       const formnewData: LoginReq = {
         email: formData.username,
         password: formData.password,
-        loginWith: 'web',
       };
-      
+
       this.authService.login(formnewData).subscribe({
-        next: (resp) => {
+        next: (resp: LoginResp) => {
           this.isLogin = true;
           this.dataSource = resp;
+
+          const token =  resp.token;
+
+          if (token) {
+            this.utils.setLocalStorage('token', token);
+          }
           this.router.navigate(['dashboard']);
           this.loading = false;
         },
         error: (err) => {
-          this.isLogin = false;
-          this.loading = false;
+          this.serviceToast.add({
+              key: 'tst',
+              severity: 'error',
+              summary: 'Maaf',
+              detail: err.message,
+          });
+
+          setTimeout(() => {
+              this.loading = false;
+              this.router.navigate(['/'], {});
+          }, 800);
         }
       });
     } else {
@@ -63,32 +79,5 @@ export class LoginComponent {
       this.loading = false; // Set loading false jika form tidak valid
     }
   }
-  
-  // loginApp() {
-  //   if (this.formGroup.valid) {
-  //     const formData = this.formGroup.value;
-  //     const formnewData: LoginReq = {
-  //       email: formData.username,
-  //       password: formData.password,
-  //       loginWith: 'app',
-  //     };
-  
-  //     this.authService.login(formnewData).subscribe({
-  //       next: (resp) => {
-  //         this.isLogin = true;
-  //         this.dataSource = resp;
-  //         this.router.navigate(['dashboard']);
-  //         this.loading = false;
-  //       },
-  //       error: (err) => {
-  //         console.error(err);
-  //         this.isLogin = false;
-  //         this.loading = false; // Set loading false jika login app gagal
-  //       }
-  //     });
-  //   } else {
-  //     this.loading = false; // Set loading false jika form tidak valid
-  //   }
-  // }  
 }
 

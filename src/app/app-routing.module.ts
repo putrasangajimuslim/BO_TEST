@@ -19,12 +19,8 @@ const routes: Routes = [
         loadChildren: () => import('./modules/dashboard/dashboard.module').then(r => r.DashboardModule)
       },
       {
-        path: 'master',
-        loadChildren: () => import('./modules/masters/masters.module').then(r => r.MastersModule)
-      },
-      {
-        path: 'tps',
-        loadChildren: () => import('./modules/tps/tps.module').then(r => r.TpsModule)
+        path: 'employee',
+        loadChildren: () => import('./modules/employee/employee.module').then(r => r.EmployeeModule)
       }
     ]
   },

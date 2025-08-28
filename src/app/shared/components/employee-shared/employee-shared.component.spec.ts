@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { KabupatenListComponent } from './kabupaten-list.component';
+import { EmployeeSharedComponent } from './employee-shared.component';
 
-describe('KabupatenListComponent', () => {
-  let component: KabupatenListComponent;
-  let fixture: ComponentFixture<KabupatenListComponent>;
+describe('EmployeeSharedComponent', () => {
+  let component: EmployeeSharedComponent;
+  let fixture: ComponentFixture<EmployeeSharedComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [KabupatenListComponent]
+      declarations: [EmployeeSharedComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(KabupatenListComponent);
+    fixture = TestBed.createComponent(EmployeeSharedComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -5,10 +5,9 @@ import { AuthRoutingModule } from './auth-routing.module';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
-import { RouterLink } from '@angular/router';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ToastModule } from 'primeng/toast';
 
 
@@ -22,11 +21,10 @@ import { ToastModule } from 'primeng/toast';
     AuthRoutingModule,
     InputTextModule,
     PasswordModule,
-    FormsModule,
     ButtonModule,
-    RouterLink,
-    ToastModule,
+    FormsModule,
     ReactiveFormsModule,
+    ToastModule
   ]
 })
 export class AuthModule { }
